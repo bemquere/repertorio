@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repertório Bemquerê</title>
+<meta name="claude:search" content="Repertório musical do duo Bemquerê para eventos e casamentos. A pessoa busca músicas por nome ou artista, filtra por estilo e por músicas indicadas para cerimônia, e ouve cada uma no YouTube. Lista limpa, em estilo de app, com filtros em pílulas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111113);--ink:light-dark(#141416,#f3f2f0);--mut:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#e8e8ed,#2a2a2e);--chip:light-dark(#f2f2f5,#1f1f23);--acc:light-dark(#d9482b,#ff7a5c);--accbg:light-dark(#fdece8,#3a1d16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.w{max-width:860px;margin:0 auto;padding:0 20px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:44px 0 18px}
+header .k{font-weight:600;color:var(--acc);font-size:15px;margin:0 0 6px}
+h1{font-size:clamp(36px,7vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0}
+header p{color:var(--mut);margin:12px 0 0;max-width:56ch}
+</style>
+<header class="w">
+<p class="k">Bemquerê</p>
+<h1>Repertório</h1>
+<p>As músicas que tocamos nos eventos. Busque, filtre por estilo e ouça a versão de referência no YouTube.</p>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid var(--line);padding:12px 0}
+.q{display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:12px;padding:0 14px;height:46px}
+.q svg{flex:none;color:var(--mut)}
+.q input{flex:1;border:0;background:none;outline:none;font-size:16px;height:100%}
+.q input::placeholder{color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:0;background:var(--chip);border-radius:999px;padding:0 15px;height:38px;font-size:14.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chips button small{color:var(--mut);font-size:13px;margin-left:4px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips button[aria-pressed=true] small{color:inherit;opacity:.7}
+.chips .cer[aria-pressed=true]{background:var(--acc);color:#fff}
+</style>
+<div class="bar"><div class="w">
+<label class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar música ou artista" autocomplete="off" aria-label="Buscar música ou artista"></label>
+<div class="chips" id="chips" role="toolbar" aria-label="Filtrar por estilo"></div>
+</div></div>
+
+<style>
+main{padding:8px 0 64px}
+.n{color:var(--mut);font-size:14px;margin:14px 0 4px}
+.l{font-weight:700;font-size:13px;color:var(--mut);padding:18px 0 6px;border-bottom:1px solid var(--line)}
+.s{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.s b{display:block;font-weight:600;font-size:16.5px;line-height:1.3}
+.s div span{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
+.s em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--acc);background:var(--accbg);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.s a{display:inline-flex;align-items:center;gap:6px;justify-content:center;height:40px;min-width:44px;padding:0 14px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.s a:hover{background:var(--line)}
+.s a svg{color:var(--acc)}
+.none{color:var(--mut);padding:40px 0;text-align:center}
+footer{color:var(--mut);font-size:13.5px;padding:0 0 40px}
+@media(max-width:520px){.s a .t{display:none}.s a{padding:0;width:44px}}
+</style>
+<main class="w" id="list"><p class="n">Carregando o repertório…</p></main>
+<footer class="w">Não achou a música que queria? Fale com a gente: muitas outras podem entrar no seu evento.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nrm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const ORD=['MPB','Bossa Nova','Samba','Internacionais','Baião/Xote/Forró','Reggae','Sertanejo','Portuguesa','Autoral'];
+const PLAY='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+let S=[],est='',cer=false,q='';
+try{const v=JSON.parse(localStorage.getItem('rpf')||'{}');est=v.est||'';cer=!!v.cer}catch(e){}
+function save(){try{localStorage.setItem('rpf',JSON.stringify({est,cer}))}catch(e){}}
+function chips(){
+  const cnt={};S.forEach(x=>cnt[x.e]=(cnt[x.e]||0)+1);
+  const ks=[...ORD.filter(k=>cnt[k]),...Object.keys(cnt).filter(k=>!ORD.includes(k)).sort()];
+  const nc=S.filter(x=>x.c).length;
+  $('#chips').innerHTML=`<button type="button" data-e="" aria-pressed="${!est&&!cer}">Todas<small>${S.length}</small></button>`+
+   (nc?`<button type="button" class="cer" data-c="1" aria-pressed="${cer}">Cerimônia<small>${nc}</small></button>`:'')+
+   ks.map(k=>`<button type="button" data-e="${esc(k)}" aria-pressed="${est===k}">${esc(k)}<small>${cnt[k]}</small></button>`).join('');
+}
+function list(){
+  const w=nrm(q).split(/\s+/).filter(Boolean);
+  const L=S.filter(x=>(!est||x.e===est)&&(!cer||x.c)&&w.every(t=>nrm(x.n+' '+x.a).includes(t)));
+  if(!L.length){$('#list').innerHTML='<p class="none">Nenhuma música encontrada.</p>';return}
+  let h=`<p class="n">${L.length} ${L.length===1?'música':'músicas'}</p>`,last='';
+  for(const x of L){
+    const f=nrm(x.n).replace(/[^a-z0-9]/g,'').charAt(0).toUpperCase(),g=/[A-Z]/.test(f)?f:'#';
+    if(!q&&g!==last){h+=`<div class="l">${g}</div>`;last=g}
+    h+=`<div class="s"><div><b>${esc(x.n)}${x.c&&!cer?'<em>cerimônia</em>':''}</b><span>${esc([x.a,est?'':x.e].filter(Boolean).join(' · '))}</span></div>${x.y?`<a href="${esc(x.y)}" target="_blank" rel="noopener" aria-label="Ouvir ${esc(x.n)} no YouTube">${PLAY}<span class="t">Ouvir</span></a>`:''}</div>`;
+  }
+  $('#list').innerHTML=h;
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c){cer=!cer}else{est=b.dataset.e;if(!est)cer=false}save();chips();list()});
+$('#q').addEventListener('input',e=>{q=e.target.value;list()});
+fetch('songs.json').then(r=>r.json()).then(d=>{S=(Array.isArray(d)?d:[]).filter(x=>x&&x.n).sort((a,b)=>nrm(a.n).localeCompare(nrm(b.n)));if(est&&!S.some(x=>x.e===est))est='';chips();list()}).catch(()=>{$('#list').innerHTML='<p class="none">Não foi possível carregar o repertório. Recarregue a página.</p>'});
+}
+</script>
+</body>
+</html>
